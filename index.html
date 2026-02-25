@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Radhika! ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* A warm, magical sunset gradient */
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #f6416c);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Glassmorphism Card Effect */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 20px rgba(255, 255, 255, 0.5);
+            max-width: 500px;
+            width: 85%;
+            z-index: 10;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #f6416c; 
+            font-size: 3.8em;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 1px 1px 5px rgba(246, 65, 108, 0.2);
+        }
+
+        p {
+            font-size: 1.15em;
+            margin-top: 20px;
+            line-height: 1.6;
+            font-weight: 400;
+            color: #555;
+            min-height: 90px; /* Keeps card size stable during text change */
+        }
+
+        /* Warm Glow Button */
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+            background-color: #f6416c;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(246, 65, 108, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff9a9e;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(246, 65, 108, 0.6);
+        }
+
+        /* Floating Sparkles Styling */
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Fade animation for text changes */
+        .fade {
+            animation: fadeInOut 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sparkle-container"></div>
+
+    <div class="card" id="cardbox">
+        <h1 id="title">Happy Birthday,<br>Radhika! 🎂</h1>
+        <p id="message">Wishing the happiest of birthdays to someone who brings so much positive energy into the world.</p>
+        
+        <button class="btn" id="action-btn" onclick="nextLayer()">I have something to say...</button>
+    </div>
+
+    <script>
+        // The "Layers" of your message
+        const storyLayers = [
+            {
+                title: "It's been a minute... ⏳",
+                text: "I know we haven't talked as much over the last few weeks, and things have been a bit quiet...",
+                btnText: "But honestly..."
+            },
+            {
+                title: "You're truly special ✨",
+                text: "I wanted to make sure you know how much I genuinely appreciate you. I really cherish our friendship and the bond we share.",
+                btnText: "One more thing..."
+            },
+            {
+                title: "Have the Best Day! 💛",
+                text: "Never lose that amazing spark of yours. I hope this year brings you everything you're hoping for and more. Happy Birthday!",
+                btnText: "Restart Our Story"
+            }
+        ];
+
+        let currentLayer = -1; // -1 means the initial HTML state
+
+        function nextLayer() {
+            const titleEl = document.getElementById("title");
+            const messageEl = document.getElementById("message");
+            const btnEl = document.getElementById("action-btn");
+            const cardBox = document.getElementById("cardbox");
+
+            // Apply fade animation
+            cardBox.classList.remove("fade");
+            void cardBox.offsetWidth; // Trigger reflow to restart animation
+            cardBox.classList.add("fade");
+
+            currentLayer++;
+
+            // If we reached the end, loop back to the beginning
+            if (currentLayer >= storyLayers.length) {
+                currentLayer = -1;
+                titleEl.innerHTML = "Happy Birthday,<br>Radhika! 🎂";
+                messageEl.innerHTML = "Wishing the happiest of birthdays to someone who brings so much positive energy into the world.";
+                btnEl.innerHTML = "I have something to say...";
+                return;
+            }
+
+            // Update text based on the current layer
+            titleEl.innerHTML = storyLayers[currentLayer].title;
+            messageEl.innerHTML = storyLayers[currentLayer].text;
+            btnEl.innerHTML = storyLayers[currentLayer].btnText;
+
+            // Add extra sparkles when she reaches the friendship appreciation layer
+            if(currentLayer === 1) {
+                createSparkles(15); 
+            }
+        }
+
+        // Function to generate the floating background elements
+        function createSparkles(amount) {
+            const container = document.getElementById('sparkle-container');
+            const symbols = ['✨', '🌸', '💛', '💫', '🦋'];
+
+            for (let i = 0; i < amount; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Randomize position, size, and speed
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                sparkle.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Initialize background sparkles on load
+        createSparkles(25);
+    </script>
+
+</body>
+</html>
